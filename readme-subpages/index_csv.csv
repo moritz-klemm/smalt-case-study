@@ -1,0 +1,6 @@
+﻿Column;Meaning
+supplier_code, article_number;the article: wholesaler folder under datanorm/ and the article number (A record field 2)
+doc_type;datasheet, installation_manual, user_manual, technical, other (e.g. declarations, drawings)
+path;the file's path in this folder
+public_url;the file's URL
+bytes, sha256;size and checksum. Identical files can appear under several articles

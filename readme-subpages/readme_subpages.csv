@@ -1,0 +1,15 @@
+﻿id;subpage;parent;level;summary_text;table_rows;referenced_files
+1;Sample wholesaler catalogue and tender;;1;"This folder holds material for a practical exercise. A German electrical and plumbing contractor has a public tender on the desk. Here you find the tender itself, the contractor's material catalogue from two wholesalers, and the manufacturer documents (data sheets, installation manuals …) for many of those articles.
+ All article data and prices are real: list prices and net purchase prices as the wholesalers supply them. They are not tied to any business you could identify, and no customer or account data is included.
+ Base URL: https://storage.googleapis.com/smalt-interview-datanorm/. Everything is public: files can be downloaded and the bucket can be listed (e.g. gcloud storage ls gs://smalt-interview-datanorm/** or the base URL, which returns an XML listing). Start from the files below: Datanorm for articles and prices, index.csv for the documents.";0;index.csv
+2;Files;Sample wholesaler catalogue and tender;2;;5;DATPREIS.001 | datanorm/GUT/DATANORM.001 | datanorm/UNI_ELEKTRO/DATANORM.001 | documents/<wholesaler>/<article_number>/<file> | grundschule-am-park.X83 | index.csv
+3;index.csv;Sample wholesaler catalogue and tender;2;"UTF-8, separator ;. One row per document file.
+
+ Coverage is partial. Not every article has documents, and for some articles not every document the wholesaler offers is included yet (mostly installation manuals and declarations on the heating/plumbing side).";5;
+4;Datanorm 5;Sample wholesaler catalogue and tender;2;"Datanorm is the German trade standard for article data. Version 5 is semicolon-separated text, not XML: CP850 encoding, CRLF line endings, a V header record per file.
+
+- DATANORM.001: one A record per article. Fields (0-based): 2 article number, 3/4 short texts, 5 unit, 7 price unit, 8 list price in cents per price unit, 9 discount group, 10 product group, 12 match code, 16 manufacturer article number, 17 manufacturer, 18 EAN. Z records after an A record carry copper terms (UNI_ELEKTRO cables).
+- DATPREIS.001: P;<article>;<type>;1;<cents per price unit>;;;;, where type 1 = list price and type 2 = net purchase price.
+
+- Z records (copper terms, one per metal): Z;N;<article>;<seq>;3;<metal>;2;<price unit>;<base>;<divisor>;<weight>;<reference>;. <base> is the metal base already included in the price, in cents per 100 kg. Copper per 1 unit in kg = weight × reference / (divisor × 10000 × price unit). Example Z;N;10901261;01;3;CU;2;100;15000;10;430;1000;: base 150.00 EUR/100 kg (1.50 EUR/kg), 0.043 kg copper per metre.
+ Divide the cent values by the price unit (A field 7) to get per-unit prices. All prices are net of VAT. Cable prices exclude copper above the base: the real price per unit adds kg × (current copper notation − base). Copper notation: use the current DEL notation, or assume about 9.50 EUR/kg.";0;DATANORM.001 | DATPREIS.001

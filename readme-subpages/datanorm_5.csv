@@ -1,0 +1,25 @@
+﻿Record;File;Field (0-based);Meaning
+A;DATANORM.001;2;Article number
+A;DATANORM.001;3;Short text 1
+A;DATANORM.001;4;Short text 2
+A;DATANORM.001;5;Unit
+A;DATANORM.001;7;Price unit
+A;DATANORM.001;8;List price in cents per price unit
+A;DATANORM.001;9;Discount group
+A;DATANORM.001;10;Product group
+A;DATANORM.001;12;Match code
+A;DATANORM.001;16;Manufacturer article number
+A;DATANORM.001;17;Manufacturer
+A;DATANORM.001;18;EAN
+P;DATPREIS.001;1;Article number
+P;DATPREIS.001;2;Price type: 1 = list price, 2 = net purchase price
+P;DATPREIS.001;4;Cents per price unit
+Z;DATANORM.001;2;Article number (copper terms, UNI_ELEKTRO cables)
+Z;DATANORM.001;3;Sequence
+Z;DATANORM.001;5;Metal (e.g. CU)
+Z;DATANORM.001;7;Price unit
+Z;DATANORM.001;8;Metal base included in price, cents per 100 kg
+Z;DATANORM.001;9;Divisor
+Z;DATANORM.001;10;Weight
+Z;DATANORM.001;11;Reference
+Z (formula);;;"Copper kg per unit = weight x reference / (divisor x 10000 x price unit); real price adds kg x (copper notation - base), approx. 9.50 EUR/kg"

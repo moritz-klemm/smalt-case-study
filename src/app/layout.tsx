@@ -14,14 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Smalt Case Study",
-  description: "Smalt Case Study",
+  title: "Angebot aus Ausschreibung",
+  description: "GAEB-Leistungsverzeichnis einlesen, mit Datanorm-Artikeln bepreisen, prüfen und als PDF, CSV und X84 exportieren.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="de"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

@@ -1,0 +1,8 @@
+﻿Path;Content;URL
+grundschule-am-park.X83;the tender (GAEB DA XML 3.3, X83): 227 positions in three lots, Elektro, Heizung, Sanitär;https://storage.googleapis.com/smalt-interview-datanorm/grundschule-am-park.X83
+datanorm/UNI_ELEKTRO/DATANORM.001;electrical wholesaler: article master and prices, Datanorm 5;https://storage.googleapis.com/smalt-interview-datanorm/datanorm/UNI_ELEKTRO/DATANORM.001
+datanorm/UNI_ELEKTRO/DATPREIS.001;electrical wholesaler: article master and prices, Datanorm 5;https://storage.googleapis.com/smalt-interview-datanorm/datanorm/UNI_ELEKTRO/DATPREIS.001
+datanorm/GUT/DATANORM.001;heating/plumbing wholesaler: article master and prices, Datanorm 5;https://storage.googleapis.com/smalt-interview-datanorm/datanorm/GUT/DATANORM.001
+datanorm/GUT/DATPREIS.001;heating/plumbing wholesaler: article master and prices, Datanorm 5;https://storage.googleapis.com/smalt-interview-datanorm/datanorm/GUT/DATPREIS.001
+index.csv;entry point for the documents: one row per document file, with its public URL;https://storage.googleapis.com/smalt-interview-datanorm/index.csv
+documents/<wholesaler>/<article_number>/<file>;the document files (mostly PDF);https://storage.googleapis.com/smalt-interview-datanorm/documents/
