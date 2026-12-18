@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { ERROR_MARKER } from "@/lib/claude-client";
 
 // Server-only: the key is read from ANTHROPIC_API_KEY (.env.local locally,
 // a Secret Manager secret on Firebase App Hosting). Never shipped to the browser.
@@ -45,22 +46,22 @@ export async function POST(request: Request) {
         }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal") {
-          controller.enqueue(encoder.encode("\n\n[The model declined this request.]"));
+          controller.enqueue(encoder.encode("\n\n_Claude declined this request._"));
         } else if (final.stop_reason === "max_tokens") {
-          controller.enqueue(encoder.encode("\n\n[Response truncated: max_tokens reached.]"));
+          controller.enqueue(encoder.encode("\n\n_Response cut off at the length limit._"));
         }
       } catch (err) {
-        let message = "Unexpected error";
+        let message = "Something went wrong. Try again.";
         if (err instanceof Anthropic.AuthenticationError) {
-          message = "Authentication failed: check ANTHROPIC_API_KEY";
+          message = "Authentication failed. Check that ANTHROPIC_API_KEY is set and valid.";
         } else if (err instanceof Anthropic.RateLimitError) {
-          message = "Rate limited: try again shortly";
+          message = "Rate limited. Wait a moment and try again.";
         } else if (err instanceof Anthropic.APIError) {
           message = `API error ${err.status ?? ""}: ${err.message}`;
         } else if (err instanceof Error) {
           message = err.message;
         }
-        controller.enqueue(encoder.encode(`\n\n[Error] ${message}`));
+        controller.enqueue(encoder.encode(`${ERROR_MARKER}${message}`));
       } finally {
         controller.close();
       }
