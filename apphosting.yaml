@@ -41,3 +41,8 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  # Server-only Claude API key, stored in Secret Manager. Runtime only: not needed at build time.
+  - variable: ANTHROPIC_API_KEY
+    secret: ANTHROPIC_API_KEY
+    availability:
+      - RUNTIME
